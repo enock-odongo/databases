@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Mentorship Program | Master MySQL & SQL Server</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Consistent Theme */
+        :root {
+            --primary-color: #0A2540;
+            --secondary-color: #FFC107;
+            --accent-color: #4A6FA5;
+            --light-color: #F8F9FA;
+            --dark-color: #333;
+            --gray-color: #6C757D;
+            --light-gray: #E9ECEF;
+            --white: #FFFFFF;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --container-width: 1200px;
+        }
+        
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 1.6rem;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            color: var(--gray-color);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 1.8rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #ffd54f;
+        }
+        
+        .card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            transition: var(--transition);
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: 8rem;
+            padding-bottom: 5rem;
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.95) 0%, rgba(74, 111, 165, 0.9) 100%), url('https://images.unsplash.com/photo-1545987796-200677ee1011?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: var(--white);
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero .btn {
+            min-width: 180px;
+        }
+        
+        /* Features Section */
+        .features {
+            background-color: var(--light-color);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 193, 7, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+        
+        /* Technologies Section */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .tech-card {
+            text-align: center;
+        }
+        
+        .tech-logo {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-logo i {
+            font-size: 4rem;
+        }
+        
+        .mysql-logo {
+            color: #4479A1;
+        }
+        
+        .sqlserver-logo {
+            color: #CC2927;
+        }
+        
+        /* Curriculum Timeline */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--light-gray);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            width: 50%;
+            padding-right: 3rem;
+        }
+        
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+            padding-right: 0;
+            padding-left: 3rem;
+        }
+        
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            top: 1.5rem;
+            right: -10px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--secondary-color);
+        }
+        
+        .timeline-item:nth-child(even):after {
+            right: auto;
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .timeline-level {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Resources Section */
+        .resources {
+            background-color: var(--light-color);
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Eligibility Section */
+        .eligibility-criteria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .criteria-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .criteria-item i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-top: 0.3rem;
+        }
+        
+        /* Registration Form */
+        .registration-section {
+            background-color: var(--light-color);
+        }
+        
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+        .footer-logo span {
+            color: var(--secondary-color);
+        }
+        
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-heading {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .footer-heading:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .contact-info i {
+            color: var(--secondary-color);
+            margin-top: 0.3rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 0 1.2rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .newsletter-btn:hover {
+            background-color: #ffd54f;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .mentor-name {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Page Transitions */
+        .page-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .page-content.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding-top: 7rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .timeline:before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(even) {
+                margin-left: 0;
+                padding-left: 70px;
+            }
+            
+            .timeline-item:after {
+                left: 20px;
+                right: auto;
+            }
+            
+            .timeline-item:nth-child(even):after {
+                left: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 3rem 0;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-database"></i>DB<span>Mentor</span>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#technologies">Technologies</a></li>
+                    <li><a href="#curriculum">Curriculum</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#eligibility">Eligibility</a></li>
+                    <li><a href="#registration">Register</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="page-content active">
+                    <h1>Master Databases with MySQL & SQL Server</h1>
+                    <p>A comprehensive mentorship program designed for Computer Science and IT students to gain real-world database skills through hands-on projects, expert mentorship, and career-focused training.</p>
+                    <div class="hero-btns">
+                        <a href="#registration" class="btn btn-secondary">Join the Mentorship</a>
+                        <a href="#curriculum" class="btn">View Curriculum</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About the Mentorship</h2>
+                    <p>A structured program to transform you into a database professional</p>
+                </div>
+                
+                <div class="page-content">
+                    <div class="feature-grid">
+                        <div class="card feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <h3>Expert Mentorship</h3>
+                            <p>Get personalized guidance from industry professionals with years of experience in database design, optimization, and management.</p>
+                        </div>
+                        
+                        <div class="card feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h3>Hands-On Projects</h3>
+                            <p>Work on real-world database projects that simulate actual industry scenarios, building a portfolio that stands out to employers.</p>
+                        </div>
+                        
+                        <div class="card feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h3>Career Preparation</h3>
+                            <p>Receive career guidance, interview preparation, and job search support to launch your career as a database professional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technologies Section -->
+        <section id="technologies" class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Technologies Covered</h2>
+                    <p>Master the industry-standard database technologies</p>
+                </div>
+                
+                <div class="page-content">
+                    <div class="tech-grid">
+                        <div class="card tech-card">
+                            <div class="tech-logo">
+                                <i class="fas fa-database mysql-logo"></i>
+                            </div>
+                            <h3>MySQL</h3>
+                            <p>The world's most popular open-source relational database management system used by tech giants like Facebook, Twitter, and YouTube.</p>
+                            <div style="text-align: left; margin-top: 1.5rem;">
+                                <h4>Skills You'll Gain:</h4>
+                                <ul style="list-style-type: disc; padding-left: 1.5rem; color: var(--gray-color);">
+                                    <li>Database design and normalization</li>
+                                    <li>Complex SQL queries and optimization</li>
+                                    <li>Stored procedures and functions</li>
+                                    <li>User management and security</li>
+                                    <li>Backup and recovery strategies</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="card tech-card">
+                            <div class="tech-logo">
+                                <i class="fas fa-server sqlserver-logo"></i>
+                            </div>
+                            <h3>Microsoft SQL Server</h3>
+                            <p>Enterprise-level database management system known for its robust security, advanced analytics, and business intelligence capabilities.</p>
+                            <div style="text-align: left; margin-top: 1.5rem;">
+                                <h4>Skills You'll Gain:</h4>
+                                <ul style="list-style-type: disc; padding-left: 1.5rem; color: var(--gray-color);">
+                                    <li>Transact-SQL programming</li>
+                                    <li>Indexing and query optimization</li>
+                                    <li>Integration Services (SSIS)</li>
+                                    <li>Reporting Services (SSRS)</li>
+                                    <li>High availability solutions</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curriculum Section -->
+        <section id="curriculum">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Curriculum & Modules</h2>
+                    <p>A progressive learning path from beginner to advanced levels</p>
+                </div>
+                
+                <div class="page-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <span class="timeline-level">Beginner Level</span>
+                                <h3>Database Fundamentals</h3>
+                                <ul style="color: var(--gray-color); padding-left: 1.5rem; list-style-type: disc;">
+                                    <li>Introduction to Databases & DBMS</li>
+                                    <li>Entity-Relationship Diagrams</li>
+                                    <li>Normalization (1NF, 2NF, 3NF)</li>
+                                    <li>Basic SQL Syntax & Queries</li>
+                                    <li>Data Types and Constraints</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <span class="timeline-level">Intermediate Level</span>
+                                <h3>Advanced SQL & Optimization</h3>
+                                <ul style="color: var(--gray-color); padding-left: 1.5rem; list-style-type: disc;">
+                                    <li>Complex Joins & Subqueries</li>
+                                    <li>Indexing Strategies</li>
+                                    <li>Views & Stored Procedures</li>
+                                    <li>Triggers & Transactions</li>
+                                    <li>Query Performance Tuning</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <span class="timeline-level">Advanced Level</span>
+                                <h3>Database Administration</h3>
+                                <ul style="color: var(--gray-color); padding-left: 1.5rem; list-style-type: disc;">
+                                    <li>Security & User Management</li>
+                                    <li>Backup & Recovery</li>
+                                    <li>High Availability Solutions</li>
+                                    <li>Performance Monitoring</li>
+                                    <li>Real-world Project Implementation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 3rem;">
+                        <a href="#registration" class="btn btn-secondary">Enroll Now for Full Curriculum</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="resources">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Learning Resources</h2>
+                    <p>Access to comprehensive video tutorials and learning materials</p>
+                </div>
+                
+                <div class="page-content">
+                    <div class="resource-grid">
+                        <div class="card">
+                            <div class="video-container">
+                                <!-- YouTube video placeholder -->
+                                <iframe src="https://www.youtube.com/embed/7S_tz1z_5bA" title="Database Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <h3>Introduction to SQL</h3>
+                            <p>Learn the fundamentals of SQL syntax, basic queries, and database concepts in this comprehensive introductory tutorial.</p>
+                            <a href="#" class="btn" style="margin-top: 1rem;">View All SQL Videos</a>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="video-container">
+                                <!-- YouTube video placeholder -->
+                                <iframe src="https://www.youtube.com/embed/p3qvj9hO_Bo" title="MySQL Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <h3>MySQL Installation & Setup</h3>
+                            <p>Step-by-step guide to installing MySQL, configuring your environment, and creating your first database.</p>
+                            <a href="#" class="btn" style="margin-top: 1rem;">View Installation Guides</a>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="video-container">
+                                <!-- YouTube video placeholder -->
+                                <iframe src="https://www.youtube.com/embed/9OPP_1eAENg" title="SQL Server Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <h3>SQL Server Management Studio</h3>
+                            <p>Master the primary tool for managing SQL Server databases, writing queries, and administering database systems.</p>
+                            <a href="#" class="btn" style="margin-top: 1rem;">Explore SSMS Tutorials</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Eligibility Section -->
+        <section id="eligibility">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Who Can Join?</h2>
+                    <p>Eligibility criteria for the Database Mentorship Program</p>
+                </div>
+                
+                <div class="page-content">
+                    <div class="eligibility-criteria">
+                        <div class="criteria-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h3>Computer Science Students</h3>
+                                <p>Undergraduate or graduate students pursuing degrees in Computer Science or related fields.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="criteria-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h3>IT & Engineering Students</h3>
+                                <p>Students from Information Technology, Software Engineering, or related technical programs.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="criteria-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h3>Recent Graduates</h3>
+                                <p>Recent graduates looking to enhance their database skills for better career opportunities.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="criteria-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h3>Career Changers</h3>
+                                <p>Professionals from other fields looking to transition into database administration or development.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 2rem;">
+                        <h3>Prerequisites</h3>
+                        <p>While no prior database experience is required, participants should have:</p>
+                        <ul style="color: var(--gray-color); padding-left: 1.5rem; list-style-type: disc; margin-top: 1rem;">
+                            <li>Basic understanding of computer operations</li>
+                            <li>Familiarity with any programming language (helpful but not required)</li>
+                            <li>Access to a computer with internet connection</li>
+                            <li>Commitment to spend 8-10 hours per week on the program</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="registration" class="registration-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Join the Mentorship Program</h2>
+                    <p>Take the first step toward becoming a database professional</p>
+                </div>
+                
+                <div class="page-content">
+                    <div class="form-container">
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle"></i> Thank you for your registration! We'll contact you within 24 hours.
+                        </div>
+                        
+                        <form id="registrationForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" class="form-control" required placeholder="Enter your full name">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" class="form-control" required placeholder="Enter your email">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="course">Course/Program *</label>
+                                    <select id="course" class="form-control" required>
+                                        <option value="">Select your course</option>
+                                        <option value="cs">Computer Science</option>
+                                        <option value="it">Information Technology</option>
+                                        <option value="se">Software Engineering</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="level">Experience Level *</label>
+                                    <select id="level" class="form-control" required>
+                                        <option value="">Select your level</option>
+                                        <option value="beginner">Beginner (No prior experience)</option>
+                                        <option value="intermediate">Intermediate (Some SQL knowledge)</option>
+                                        <option value="advanced">Advanced (Experience with databases)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Why do you want to join this mentorship? (Optional)</label>
+                                <textarea id="message" class="form-control" rows="4" placeholder="Tell us about your goals and expectations from this program"></textarea>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 2rem;">
+                                <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 1rem;">Register for the Program</button>
+                            </div>
+                            
+                            <p style="text-align: center; color: var(--gray-color); font-size: 0.9rem;">
+                                By registering, you agree to our <a href="#" style="color: var(--accent-color);">Terms of Service</a> and <a href="#" style="color: var(--accent-color);">Privacy Policy</a>.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact & Mentor Profile</h2>
+                    <p>Get in touch with our mentorship team</p>
+                </div>
+                
+                <div class="page-content">
+                    <div class="feature-grid">
+                        <div class="card" style="text-align: center;">
+                            <div style="width: 150px; height: 150px; border-radius: 50%; background-color: var(--light-gray); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user-tie" style="font-size: 4rem; color: var(--accent-color);"></i>
+                            </div>
+                            <h3>Enock Odongo</h3>
+                            <p style="color: var(--secondary-color); font-weight: 500;">Lead Database Mentor</p>
+                            <p>With over 12 years of experience in database design, optimization, and administration for enterprise systems. Former Database Architect at Fortune 500 companies.</p>
+                            
+                            <div style="margin-top: 1.5rem;">
+                                <h4>Specializations:</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+                                    <span style="background-color: var(--light-gray); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem;">MySQL Optimization</span>
+                                    <span style="background-color: var(--light-gray); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem;">SQL Server Administration</span>
+                                    <span style="background-color: var(--light-gray); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem;">Database Security</span>
+                                    <span style="background-color: var(--light-gray); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem;">Cloud Databases</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>Contact Information</h3>
+                            <p>Have questions about the program? Reach out to us through any of the following channels:</p>
+                            
+                            <div style="margin-top: 2rem;">
+                                <div class="criteria-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <h4>Email</h4>
+                                        <p>mentorship@dbmentorprogram.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="criteria-item">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <h4>Phone</h4>
+                                        <p>+1 (555) 123-4567</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="criteria-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <h4>Office Hours</h4>
+                                        <p>Monday - Friday: 9:00 AM - 6:00 PM (EST)</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="criteria-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <h4>Location</h4>
+                                        <p>Virtual Program - Access from anywhere in the world</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 2rem;">
+                                <a href="#registration" class="btn btn-secondary" style="width: 100%;">Schedule a Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-database"></i>DB<span>Mentor</span>
+                    </div>
+                    <p class="footer-description">A comprehensive mentorship program designed to transform Computer Science and IT students into database professionals through hands-on training, expert mentorship, and real-world projects.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Program</a></li>
+                        <li><a href="#technologies">Technologies</a></li>
+                        <li><a href="#curriculum">Curriculum</a></li>
+                        <li><a href="#resources">Learning Resources</a></li>
+                        <li><a href="#eligibility">Eligibility</a></li>
+                        <li><a href="#registration">Registration</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">Technologies</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">MySQL Database</a></li>
+                        <li><a href="#">SQL Server</a></li>
+                        <li><a href="#">Database Design</a></li>
+                        <li><a href="#">SQL Queries</a></li>
+                        <li><a href="#">Stored Procedures</a></li>
+                        <li><a href="#">Database Security</a></li>
+                        <li><a href="#">Performance Tuning</a></li>
+                        <li><a href="#">Backup & Recovery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>mentorship@dbmentorprogram.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Virtual Mentorship Program<br>Available Worldwide</span>
+                        </li>
+                    </ul>
+                    
+                    <h4 class="footer-heading" style="margin-top: 2rem;">Newsletter</h4>
+                    <p class="footer-description" style="font-size: 0.9rem;">Subscribe to receive updates about new modules and resources.</p>
+                    
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Database Mentorship Program. All rights reserved. | Designed for CS & IT Students | Mentor: <span class="mentor-name">Enock Odongo</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Registration Form Submission
+        const registrationForm = document.getElementById('registrationForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simple form validation
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const course = document.getElementById('course').value;
+            const level = document.getElementById('level').value;
+            
+            if (!fullName || !email || !course || !level) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            // For this demo, we'll just show a success message
+            
+            // Show success message
+            successMessage.style.display = 'block';
+            
+            // Reset form
+            registrationForm.reset();
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+        
+        // Newsletter Form Submission
+        const newsletterForm = document.getElementById('newsletterForm');
+        
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const emailInput = newsletterForm.querySelector('input[type="email"]');
+            
+            if (emailInput.value) {
+                alert('Thank you for subscribing to our newsletter!');
+                newsletterForm.reset();
+            }
+        });
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Page content animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all page content sections
+        document.querySelectorAll('.page-content').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
